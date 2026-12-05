@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL injection simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>SQL injection simulator</h1>
+    <p>An educational sandbox. Nothing here touches a real database; queries are simulated in your browser.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="goal-h">
+      <div class="levels" id="levels" role="tablist" aria-label="Challenges"></div>
+      <h2 id="goal-h">Goal</h2>
+      <p id="goal"></p>
+      <details>
+        <summary>Show a hint</summary>
+        <p id="hint"></p>
+      </details>
+
+      <form id="login" autocomplete="off">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" spellcheck="false">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="text" spellcheck="false">
+        <label class="toggle">
+          <input id="secure" type="checkbox">
+          Secure mode (parameterized query)
+        </label>
+        <button type="submit">Leak Database</button>
+      </form>
+    </section>
+
+    <section class="panel out" aria-live="polite">
+      <h2>Query the server builds</h2>
+      <pre id="query" class="query" tabindex="0"></pre>
+      <div id="status" class="status" role="status"></div>
+      <div id="results"></div>
+      <div id="win" class="win" hidden></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
